@@ -1,0 +1,6 @@
+date,brand,channels,content,media,status,settings
+2026-03-02T14:00:00Z,@example_brand,"reels,tiktok,shorts","Most workbenches are bolted down forever. This one folds flat — and that's the point.",bench_hook.mp4,draft,
+2026-03-03T16:00:00Z,@example_brand,"linkedin,instagram","Built to be un-built. Why we designed a workbench that comes apart in ten minutes.",bench_carousel.pdf,draft,
+2026-03-04T15:00:00Z,@example_brand,youtube,"The full folding-bench build — the hinge joinery, three layout variants, and how it fits in a car trunk.",bench_deepcut.mp4,draft,"{""title"":""Folding Workbench — Built To Move"",""type"":""public""}"
+2026-03-05T17:00:00Z,@example_brand,"x,threads","Plywood, two hinges, zero wall anchors — and it still holds. The one detail nobody films.",,draft,
+2026-03-07T19:00:00Z,@example_brand,email,"This week: the workbench designed to fold away. Build notes and the layout variants inside.",,draft,
