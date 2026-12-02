@@ -1,0 +1,186 @@
+{
+  "twin": "1.0",
+  "name": "WallArm",
+  "title": "Wall-mounted camera arm",
+  "units": "SI",
+  "upAxis": "Z",
+  "articulation": false,
+  "purpose": "Pick the arm tube section before ordering stock: does 25x25x2 aluminium tube meet the stiffness target, or do we need 30x30x2?",
+  "assumptions": ["Service load of 50 N at the payload covers an installer leaning on the arm", "Hinge is a plain bushing; damping 0.5 N m s/rad", "Wall and anchors are rigid (the twin does not check the wall)"],
+  "parts": [
+    {
+      "id": "plate",
+      "name": "Wall plate",
+      "material": "steel_a36",
+      "body": "fixed",
+      "label": "bracket",
+      "geom": {
+        "type": "box",
+        "size": [0.12, 0.012, 0.16]
+      },
+      "pose": {
+        "pos": [0, 0.006, 0]
+      }
+    },
+    {
+      "id": "arm",
+      "name": "Arm tube",
+      "material": "al6061_t6",
+      "body": "dynamic",
+      "label": "arm",
+      "geom": {
+        "type": "rectTube",
+        "b": 0.025,
+        "h": 0.025,
+        "t": 0.002,
+        "length": 0.6,
+        "axis": "Y"
+      },
+      "pose": {
+        "pos": [0, 0.34, 0]
+      }
+    },
+    {
+      "id": "payload",
+      "name": "Camera",
+      "material": "al6061_t6",
+      "body": "dynamic",
+      "label": "camera",
+      "geom": {
+        "type": "box",
+        "size": [0.1, 0.06, 0.06]
+      },
+      "pose": {
+        "pos": [0, 0.67, 0]
+      },
+      "mass": {
+        "value": 1.2,
+        "src": "measured",
+        "ref": "kitchen scale"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "id": "hinge",
+      "type": "revolute",
+      "parent": "plate",
+      "child": "arm",
+      "anchor": [0, 0.04, 0],
+      "axis": [0, 0, 1],
+      "limits": [-90, 90],
+      "drive": {
+        "stiffness": 0,
+        "damping": 0.5,
+        "src": "assumed"
+      }
+    },
+    {
+      "id": "mount",
+      "type": "fixed",
+      "parent": "arm",
+      "child": "payload",
+      "anchor": [0, 0.64, 0]
+    }
+  ],
+  "loads": [
+    {
+      "id": "L1",
+      "part": "payload",
+      "point": [0, 0.64, 0],
+      "F": [0, 0, -50],
+      "src": "assumed",
+      "note": "installer leaning on the arm; plausible 40-65 N",
+      "range": [0.8, 1.3]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Tip deflection under L1 plus self-weight is 3 mm or less",
+      "metric": "tip_deflection",
+      "limit": 0.003,
+      "cmp": "<=",
+      "units": "m"
+    },
+    {
+      "id": "R2",
+      "text": "Factor of safety on yield at L1 is 2.0 or more",
+      "metric": "fos_yield",
+      "limit": 2.0,
+      "cmp": ">=",
+      "units": "-"
+    },
+    {
+      "id": "R3",
+      "text": "Moving mass (arm + camera) is 3 kg or less",
+      "metric": "moving_mass",
+      "limit": 3.0,
+      "cmp": "<=",
+      "units": "kg"
+    },
+    {
+      "id": "R4",
+      "text": "Arm swings +/-90 degrees without touching the wall plate",
+      "metric": "min_clearance",
+      "limit": 0.005,
+      "cmp": ">=",
+      "units": "m"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-PKG-001",
+      "req": "R3",
+      "rung": "L0",
+      "method": "mass_props",
+      "setup": "Sum dynamic part masses from twin_to_usd report",
+      "result": null
+    },
+    {
+      "id": "T-KIN-001",
+      "req": "R4",
+      "rung": "L1",
+      "method": "kinematic_sweep",
+      "setup": "Sweep hinge -90..90 deg in 1 deg steps; minimum OBB distance arm-to-plate",
+      "result": null
+    },
+    {
+      "id": "T-STR-001",
+      "req": "R1",
+      "rung": "L3",
+      "method": "frame-fem",
+      "setup": "Cantilever from hinge axis (bending restrained by hinge), arm self-weight as UDL, L1 + camera weight at tip; 4 elements",
+      "result": null
+    },
+    {
+      "id": "T-STR-002",
+      "req": "R2",
+      "rung": "L3",
+      "method": "frame-fem",
+      "setup": "Same model as T-STR-001; yield FoS = yield / peak stress, knock-down 1.0 (wrought, no welds)",
+      "result": null
+    }
+  ],
+  "variants": {
+    "arm_section": {
+      "default": "A",
+      "options": {
+        "A": {
+          "label": "25x25x2 tube",
+          "set": {
+            "parts.arm.geom.b": 0.025,
+            "parts.arm.geom.h": 0.025
+          }
+        },
+        "B": {
+          "label": "30x30x2 tube",
+          "set": {
+            "parts.arm.geom.b": 0.03,
+            "parts.arm.geom.h": 0.03
+          }
+        }
+      }
+    }
+  }
+}

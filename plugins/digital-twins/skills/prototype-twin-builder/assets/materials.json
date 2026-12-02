@@ -1,0 +1,75 @@
+{
+  "_note": "Typical values for early sizing only. Replace with the supplier datasheet (src: datasheet, ref: doc + page) or a coupon test (src: measured) before trusting a MARGINAL verdict. SI units: kg/m3, Pa, W/(m K), J/(kg K), 1/K. G is E/(2(1+nu)) where not listed separately.",
+  "knockdowns": {
+    "_note": "Multiply allowable stress by these for the process. FDM/SLA/metal-AM values are common conservative starting points; keep any other sizing tool you use on the same values so verdicts agree.",
+    "wrought": 1.0,
+    "fdm": 0.6,
+    "sla": 0.85,
+    "metal_am": 0.9,
+    "src": "assumed"
+  },
+  "contact_default": {
+    "staticFriction": 0.5,
+    "dynamicFriction": 0.4,
+    "restitution": 0.1,
+    "src": "assumed",
+    "_note": "Friction belongs to a pair of surfaces, not one material. Override per part when a test depends on sliding or bouncing."
+  },
+  "al6061_t6": {
+    "name": "Aluminium 6061-T6",
+    "density": 2700, "E": 68.9e9, "G": 26.0e9, "nu": 0.33,
+    "yield": 276e6, "uts": 310e6,
+    "yield_welded": 103e6, "uts_welded": 165e6,
+    "k": 167, "cp": 896, "cte": 23.6e-6,
+    "color": [0.76, 0.77, 0.79],
+    "src": "handbook",
+    "ref": "Typical T6 values; as-welded HAZ yield 15 ksi (103 MPa) per AWS D1.2 practice, ADM design tensile 24 ksi (165 MPa). Minimum T6 yield is 240 MPa."
+  },
+  "steel_a36": {
+    "name": "Structural steel A36",
+    "density": 7850, "E": 200e9, "G": 79.3e9, "nu": 0.26,
+    "yield": 250e6, "uts": 400e6,
+    "k": 51.9, "cp": 486, "cte": 11.7e-6,
+    "color": [0.42, 0.43, 0.45],
+    "src": "handbook",
+    "ref": "ASTM A36 minimum yield 36 ksi; UTS range 400-550 MPa, lower bound used"
+  },
+  "ss_304": {
+    "name": "Stainless 304 (annealed)",
+    "density": 8000, "E": 193e9, "G": 74.8e9, "nu": 0.29,
+    "yield": 215e6, "uts": 505e6,
+    "k": 16.2, "cp": 500, "cte": 17.3e-6,
+    "color": [0.70, 0.71, 0.72],
+    "src": "handbook",
+    "ref": "Annealed sheet/bar typical; cold-worked stock is much stronger"
+  },
+  "pla_fdm": {
+    "name": "PLA, FDM printed",
+    "density": 1240, "E": 3.0e9, "G": 1.1e9, "nu": 0.36,
+    "yield": 50e6, "uts": 55e6,
+    "k": 0.13, "cp": 1800, "cte": 68e-6,
+    "process": "fdm",
+    "color": [0.93, 0.92, 0.88],
+    "src": "assumed",
+    "ref": "Filament datasheets range E 2.3-3.6 GPa; printed strength depends on layer direction, infill and settings. Softens near 55-60 C."
+  },
+  "petg_fdm": {
+    "name": "PETG, FDM printed",
+    "density": 1270, "E": 2.0e9, "G": 0.72e9, "nu": 0.38,
+    "yield": 48e6, "uts": 50e6,
+    "k": 0.2, "cp": 1200, "cte": 68e-6,
+    "process": "fdm",
+    "color": [0.55, 0.70, 0.80],
+    "src": "assumed",
+    "ref": "Filament datasheet typicals; confirm for the spool in use"
+  },
+  "birch_ply": {
+    "name": "Birch plywood",
+    "density": 680, "E": 9.0e9, "G": 0.6e9, "nu": 0.3,
+    "yield": 40e6, "uts": 50e6,
+    "k": 0.15, "cp": 1600, "cte": 5e-6,
+    "color": [0.85, 0.74, 0.55],
+    "src": "assumed",
+    "ref": "Orthotropic material reduced to one number; stiffness and strength depend on grain direction, ply count and moisture"
+  }
+}
