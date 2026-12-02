@@ -1,0 +1,23 @@
+{
+  "name": "operator-fleet",
+  "version": "0.1.0",
+  "description": "An AI operator fleet you can run a small company on: eight lane operators (HQ, tech, finance, legal, sales, media, AI engineering, archivist), four oversight systems (decision council, inspectorate, watchtower, growth engine), and a chief-of-staff control layer that tracks flow across a file-based task queue. Drafts-only external boundaries, owner-only hard stops, calibrated confidence and drift checks on every run.",
+  "author": {
+    "name": "AKA IND Technologies Inc. (AI² Lab)",
+    "url": "https://akaind.ca"
+  },
+  "homepage": "https://akaind.ca",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "agent-skills",
+    "ai-operators",
+    "multi-agent",
+    "operations",
+    "chief-of-staff",
+    "governance",
+    "audit",
+    "decision-support"
+  ],
+  "skills": ["./skills/"]
+}
