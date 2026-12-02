@@ -1,0 +1,22 @@
+{
+  "name": "canadian-finance",
+  "version": "0.1.0",
+  "description": "Canadian corporate tax for owner-managed companies: CCPC tax strategy (SR&ED, CCPC status, salary vs dividend, passive-income grind, provincial credits, exit planning) and T2 corporate return preparation from your books and receipts. Prepared for CPA review - not tax advice.",
+  "author": {
+    "name": "AKA IND Technologies Inc. (AI² Lab)",
+    "url": "https://akaind.ca"
+  },
+  "homepage": "https://akaind.ca",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "agent-skills",
+    "canada",
+    "corporate-tax",
+    "t2",
+    "gifi",
+    "sred",
+    "ccpc"
+  ],
+  "skills": ["./skills/"]
+}

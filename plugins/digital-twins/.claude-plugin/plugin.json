@@ -1,0 +1,22 @@
+{
+  "name": "digital-twins",
+  "version": "0.1.0",
+  "description": "Browser-based digital twins with sourced numbers and validation gates: a design-review twin for products (part registry, CMF, BOM and cost, DFM), a simulation-ready prototype twin with an FEM test bench and OpenUSD physics export, and a walkable BIM twin of buildings with MEP, operations simulation and 4D/5D.",
+  "author": {
+    "name": "AKA IND Technologies Inc. (AI² Lab)",
+    "url": "https://akaind.ca"
+  },
+  "homepage": "https://akaind.ca",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "agent-skills",
+    "digital-twin",
+    "openusd",
+    "bim",
+    "simulation",
+    "fem",
+    "three-js"
+  ],
+  "skills": ["./skills/"]
+}

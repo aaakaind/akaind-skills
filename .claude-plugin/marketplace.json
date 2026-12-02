@@ -7,14 +7,14 @@
     "url": "https://akaind.ca"
   },
   "metadata": {
-    "description": "Add this marketplace once; install whichever packs you want. Reliability & Shipping is out now, with more packs to follow.",
-    "version": "0.1.0"
+    "description": "Add this marketplace once; install whichever packs you want. Six packs, 34 skills: Reliability & Shipping, AI Operator Fleet, Content & Growth, Design & Build, Digital Twins, and Canadian Finance & Tax.",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "reliability",
       "source": "./plugins/reliability",
-      "description": "Ship real systems and prove they work. Six skills: an operating standard for agentic work, end-to-end live-service verification, a go-live checklist, autonomy auditing, an unaudited-SOC 2 operating standard, and a PMBOK-7 project charter.",
+      "description": "Ship real systems and prove they work. An operating standard for agentic work, end-to-end live-service verification, a go-live checklist, autonomy auditing, an unaudited-SOC 2 operating standard, a PMBOK-7 project charter, independent proof-of-done checks, and durable job playbooks for agents.",
       "version": "0.1.0",
       "author": {
         "name": "AKA IND Technologies Inc. (AI² Lab)",
@@ -29,12 +29,11 @@
         "reliability",
         "verification",
         "go-live",
-        "launch",
         "soc2",
         "pmbok",
-        "project-management",
-        "devops",
-        "qa"
+        "qa",
+        "acceptance-testing",
+        "playbooks"
       ],
       "skills": [
         "./skills/operating-standard",
@@ -42,7 +41,163 @@
         "./skills/go-live-checklist",
         "./skills/audit-autonomy",
         "./skills/soc2-standard",
-        "./skills/project-charter"
+        "./skills/project-charter",
+        "./skills/proof-of-done",
+        "./skills/job-playbook"
+      ]
+    },
+    {
+      "name": "operator-fleet",
+      "source": "./plugins/operator-fleet",
+      "description": "An AI operator fleet you can run a small company on: eight lane operators (HQ, tech, finance, legal, sales, media, AI engineering, archivist), four oversight systems (decision council, inspectorate, watchtower, growth engine), and a chief-of-staff control layer that tracks flow across a file-based task queue. Drafts-only external boundaries, owner-only hard stops, calibrated confidence and drift checks on every run.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "ai-operators",
+        "multi-agent",
+        "operations",
+        "chief-of-staff",
+        "governance",
+        "audit",
+        "decision-support"
+      ],
+      "skills": [
+        "./skills/ai-engineer-operator",
+        "./skills/archivist-operator",
+        "./skills/chief-of-staff",
+        "./skills/decision-council",
+        "./skills/finance-operator",
+        "./skills/growth-engine",
+        "./skills/hq-operator",
+        "./skills/inspectorate",
+        "./skills/legal-operator",
+        "./skills/media-operator",
+        "./skills/sales-operator",
+        "./skills/tech-operator",
+        "./skills/watchtower"
+      ]
+    },
+    {
+      "name": "content-growth",
+      "source": "./plugins/content-growth",
+      "description": "Make content that earns attention and ship it responsibly. Scroll-stopping social content with looping-video craft, an end-to-end social program orchestrator with a draft-first publishing gate, and a print-ready nonfiction book writer with fact-checking and style measurement.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "social-media",
+        "content-marketing",
+        "content-calendar",
+        "scheduling",
+        "postiz",
+        "book-writing",
+        "self-publishing",
+        "typesetting"
+      ],
+      "skills": [
+        "./skills/print-book-writer",
+        "./skills/social-content-engine",
+        "./skills/social-program-orchestrator"
+      ]
+    },
+    {
+      "name": "design-build",
+      "source": "./plugins/design-build",
+      "description": "Design it, then build it for real. An opinionated industrial designer and full-stack builder, interior design with real clearances and lighting specs, garment pattern drafting and point grading, an end-to-end electronic device build, and reference-accurate scripted Blender modeling.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "industrial-design",
+        "interior-design",
+        "pattern-making",
+        "electronics",
+        "pcb",
+        "blender"
+      ],
+      "skills": [
+        "./skills/blender-reference-modeling",
+        "./skills/device-builder",
+        "./skills/industrial-designer",
+        "./skills/interior-design",
+        "./skills/pattern-studio"
+      ]
+    },
+    {
+      "name": "digital-twins",
+      "source": "./plugins/digital-twins",
+      "description": "Browser-based digital twins with sourced numbers and validation gates: a design-review twin for products (part registry, CMF, BOM and cost, DFM), a simulation-ready prototype twin with an FEM test bench and OpenUSD physics export, and a walkable BIM twin of buildings with MEP, operations simulation and 4D/5D.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "digital-twin",
+        "openusd",
+        "bim",
+        "simulation",
+        "fem",
+        "three-js"
+      ],
+      "skills": [
+        "./skills/bim-twin-builder",
+        "./skills/product-twin-builder",
+        "./skills/prototype-twin-builder"
+      ]
+    },
+    {
+      "name": "canadian-finance",
+      "source": "./plugins/canadian-finance",
+      "description": "Canadian corporate tax for owner-managed companies: CCPC tax strategy (SR&ED, CCPC status, salary vs dividend, passive-income grind, provincial credits, exit planning) and T2 corporate return preparation from your books and receipts. Prepared for CPA review - not tax advice.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "finance",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "canada",
+        "corporate-tax",
+        "t2",
+        "gifi",
+        "sred",
+        "ccpc"
+      ],
+      "skills": [
+        "./skills/ccpc-tax-strategist",
+        "./skills/t2-return-prep"
       ]
     }
   ]

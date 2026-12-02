@@ -1,0 +1,24 @@
+{
+  "name": "content-growth",
+  "version": "0.1.0",
+  "description": "Make content that earns attention and ship it responsibly. Scroll-stopping social content with looping-video craft, an end-to-end social program orchestrator with a draft-first publishing gate, and a print-ready nonfiction book writer with fact-checking and style measurement.",
+  "author": {
+    "name": "AKA IND Technologies Inc. (AI² Lab)",
+    "url": "https://akaind.ca"
+  },
+  "homepage": "https://akaind.ca",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "agent-skills",
+    "social-media",
+    "content-marketing",
+    "content-calendar",
+    "scheduling",
+    "postiz",
+    "book-writing",
+    "self-publishing",
+    "typesetting"
+  ],
+  "skills": ["./skills/"]
+}
