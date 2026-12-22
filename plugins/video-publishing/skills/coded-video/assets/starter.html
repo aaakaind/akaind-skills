@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Coded video starter</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;max-width:100vw;max-height:100vh}</style>
+<canvas id="c"></canvas>
+<script>
+// Everything on screen is a pure function of t. No Math.random, no Date, no state between frames.
+const TL = window.__TL, V = window.__LAYOUT === '9x16';
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080;
+const c = document.getElementById('c'), out = c.getContext('2d');
+c.width = W; c.height = H;
+const buf = new OffscreenCanvas(W, H), g = buf.getContext('2d');
+const INK = '#08070d';
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const since = (cue, t) => t - (TL.cues[cue] ?? Infinity);
+
+function text(s, x, y, size, fill, { align = 'center', weight = 700, outline = 0 } = {}) {
+  g.font = `${weight} ${size}px "Arial Narrow", Arial, sans-serif`;
+  g.textAlign = align; g.textBaseline = 'middle';
+  if (outline) { g.lineWidth = outline; g.strokeStyle = INK; g.lineJoin = 'round'; g.strokeText(s, x, y); }
+  g.fillStyle = fill; g.fillText(s, x, y);
+}
+function wrap(s, size, max) {
+  g.font = `700 ${size}px "Arial Narrow", Arial, sans-serif`;
+  const rows = [''];
+  for (const w of s.split(' ')) {
+    const next = (rows.at(-1) + ' ' + w).trim();
+    if (g.measureText(next).width > max && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = next;
+  }
+  return rows;
+}
+
+// --- replace from here: your scenes ---
+function scene(t) {
+  const tq = Math.floor(t * 12) / 12;           // hold each drawing for two frames
+  const horizon = H * 0.62;
+  ['#140f2e', '#231650', '#3a1f6b', '#5b2a7a'].forEach((col, i) => { g.fillStyle = col; g.fillRect(0, horizon * i / 4, W, horizon / 4 + 1); });
+  for (let i = 0; i < 70; i++) {
+    g.fillStyle = `rgba(255,240,220,${0.3 + 0.6 * hash(i + Math.floor(tq * 3) * 0.01)})`;
+    g.fillRect(hash(i) * W, hash(i + 99) * horizon * 0.8, 3, 3);
+  }
+  g.fillStyle = '#0b1230'; g.fillRect(0, horizon, W, H - horizon);
+  const x = W * 0.5, lit = ease(since('lamp', t) / 0.4), found = ease(since('reveal', t) / 0.8);
+  for (let i = 0; i < 26; i++) {                 // reflection, broken into drifting bars
+    const w = (30 + 90 * hash(i + 7)) * (0.4 + lit), y = horizon + 14 + i * (H - horizon) / 26;
+    g.fillStyle = `rgba(255,199,107,${0.55 * lit * (1 - i / 26)})`;
+    g.fillRect(x - w / 2 + Math.sin(tq * 2 + i) * 14, y, w, 6);
+  }
+  g.fillStyle = INK; g.fillRect(0, horizon - 12, W, 24); g.fillRect(x - 9, horizon - 330, 18, 330);
+  const r = 260 + 420 * found, glow = g.createRadialGradient(x, horizon - 350, 8, x, horizon - 350, r);
+  glow.addColorStop(0, `rgba(255,225,160,${0.95 * lit})`); glow.addColorStop(1, 'rgba(255,170,80,0)');
+  g.globalCompositeOperation = 'lighter'; g.fillStyle = glow; g.fillRect(x - r, horizon - 350 - r, 2 * r, 2 * r);
+  g.globalCompositeOperation = 'source-over';
+  g.fillStyle = lit ? '#ffe1a0' : '#2b2440'; g.strokeStyle = INK; g.lineWidth = 9;
+  g.beginPath(); g.rect(x - 34, horizon - 392, 68, 84); g.fill(); g.stroke();
+}
+// --- to here ---
+
+function card(k, t) {
+  g.fillStyle = INK; g.fillRect(0, 0, W, H);
+  const p = ease((t - k.start) / 0.35);
+  g.fillStyle = '#d61f2c'; g.fillRect(W / 2 - W * 0.3 * p, H / 2 + 80, W * 0.6 * p, 10);
+  text(k.num, W / 2, H / 2 - 120, V ? 150 : 170, '#ffd23a');
+  text(k.title, W / 2, H / 2 + 10, V ? 92 : 104, '#f4efe6');
+}
+function caption(t) {
+  const line = TL.lines.find((l, i) => t >= l.start && t < Math.min(l.end + 0.25, TL.lines[i + 1]?.start ?? Infinity));
+  if (!line) return;
+  const size = V ? 72 : 58, rows = wrap(line.text, size, W * 0.84), base = V ? H * 0.8 : H - 90;
+  rows.forEach((s, i) => text(s, W / 2, base - (rows.length - 1 - i) * size * 1.15, size, line.v === 'M' ? '#7ff3f0' : '#ffd23a', { outline: 14 }));
+}
+function draw(t) {
+  g.filter = 'none';
+  const seg = TL.segments.find((s) => s.card && t >= s.card.start && t < s.card.end);
+  if (t < TL.intro) {
+    g.fillStyle = '#10183f'; g.fillRect(0, 0, W, H);
+    text('PLAY ▶', 90, 110, 64, '#f4efe6', { align: 'left' });
+    wrap(TL.title.toUpperCase(), V ? 130 : 150, W * 0.86).forEach((s, i, a) => text(s, W / 2, H / 2 + (i - (a.length - 1) / 2) * 160, V ? 130 : 150, '#f4efe6'));
+  } else if (seg) card(seg.card, t);
+  else if (t >= TL.endcard.start) {
+    g.fillStyle = INK; g.fillRect(0, 0, W, H);
+    text(TL.title.toUpperCase(), W / 2, H / 2 - 40, V ? 84 : 100, '#f4efe6');
+    text('YOUR CREDIT LINE', W / 2, H / 2 + 70, 44, '#ffc76b', { weight: 400 });
+  } else if (t >= TL.freeze.start) { g.filter = 'sepia(0.9)'; scene(TL.freeze.start); g.filter = 'none'; }
+  else { scene(t); caption(t); }
+}
+const noise = new OffscreenCanvas(256, 256);
+{ const n = noise.getContext('2d'), d = n.createImageData(256, 256);
+  for (let i = 0; i < 65536; i++) { const v = hash(i * 0.37) * 255; d.data.set([v, v, v, 255], i * 4); } n.putImageData(d, 0, 0); }
+function tape(t) {                                // worn-tape finish
+  const f = Math.round(t * TL.fps);
+  out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.drawImage(buf, 0, 0);
+  out.globalAlpha = 0.12; out.globalCompositeOperation = 'lighter'; out.drawImage(buf, 3, 0); out.drawImage(buf, -3, 0);
+  out.globalAlpha = 0.1; out.globalCompositeOperation = 'overlay';
+  const ox = Math.floor(hash(f) * 256), oy = Math.floor(hash(f + 50) * 256);
+  for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) out.drawImage(noise, x, y);
+  out.globalCompositeOperation = 'source-over'; out.globalAlpha = 0.14; out.fillStyle = '#000';
+  for (let y = 0; y < H; y += 4) out.fillRect(0, y, W, 1);
+  out.globalAlpha = 1;
+}
+window.__frame = (t) => { draw(t); tape(t); };
+window.__ready = document.fonts.ready;
+if (!window.__RENDER) document.body.textContent = 'Open this through render.js, which supplies the timeline.';
+</script>

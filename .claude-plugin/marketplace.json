@@ -7,8 +7,8 @@
     "url": "https://akaind.ca"
   },
   "metadata": {
-    "description": "Add this marketplace once; install whichever packs you want. Six packs, 34 skills: Reliability & Shipping, AI Operator Fleet, Content & Growth, Design & Build, Digital Twins, and Canadian Finance & Tax.",
-    "version": "0.2.0"
+    "description": "Add this marketplace once; install whichever packs you want. Seven packs, 39 skills: Reliability & Shipping, AI Operator Fleet, Content & Growth, Design & Build, Digital Twins, Video & Publishing, and Canadian Finance & Tax.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -198,6 +198,38 @@
       "skills": [
         "./skills/ccpc-tax-strategist",
         "./skills/t2-return-prep"
+      ]
+    },
+    {
+      "name": "video-publishing",
+      "source": "./plugins/video-publishing",
+      "description": "Make films out of code and publish them safely. Narrated coded animation with a working render pipeline, frame-exact films from browser 3D scenes, late-80s cel-anime art direction, approval-gated YouTube batch scheduling, and keyless Google Play uploads. Everything stops at private or draft until the owner says yes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "url": "https://akaind.ca"
+      },
+      "homepage": "https://akaind.ca",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "claude-skills",
+        "agent-skills",
+        "video",
+        "animation",
+        "canvas",
+        "three-js",
+        "text-to-speech",
+        "youtube",
+        "google-play",
+        "anime"
+      ],
+      "skills": [
+        "./skills/coded-video",
+        "./skills/film-from-3d",
+        "./skills/play-store-upload",
+        "./skills/retro-ova-style",
+        "./skills/youtube-batch-publish"
       ]
     }
   ]

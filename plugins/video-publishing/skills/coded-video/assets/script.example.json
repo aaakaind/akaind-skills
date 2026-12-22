@@ -1,0 +1,22 @@
+{
+  "title": "The Last Lamp",
+  "voices": { "N": "af_heart", "M": "am_fenrir" },
+  "speed": { "N": 0.9, "M": 0.85 },
+  "segments": [
+    {
+      "id": "harbour",
+      "card": { "num": "I", "title": "THE HARBOUR" },
+      "lines": [
+        { "v": "N", "text": "At 4 a.m., one lamp on the pier is still lit.", "say": "At four in the morning, one lamp on the pier is still lit.", "cue": "lamp" },
+        { "v": "M", "text": "Keeper not found.", "cue": "machine", "pause_after": 0.8 }
+      ]
+    },
+    {
+      "id": "answer",
+      "card": { "num": "II", "title": "THE ANSWER" },
+      "lines": [
+        { "v": "N", "text": "So the lamp keeps itself.", "cue": "reveal" }
+      ]
+    }
+  ]
+}

@@ -7,8 +7,8 @@
 Free, open-source skill packs from **AKA IND Technologies Inc.**, released through [AI² Lab](https://akaind.ca), our R&D and open-source arm.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black?style=flat-square)](./LICENSE)
-![Packs](https://img.shields.io/badge/packs-6-1f6feb?style=flat-square)
-![Skills](https://img.shields.io/badge/skills-34-2ea043?style=flat-square)
+![Packs](https://img.shields.io/badge/packs-7-1f6feb?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-39-2ea043?style=flat-square)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757?style=flat-square)
 
 [Quick start](#-quick-start) · [The packs](#-the-packs) · [All skills](#-all-skills) · [How skills work](#-how-skills-work) · [Provenance](#-provenance)
@@ -35,6 +35,7 @@ Then install only the packs you want:
 /plugin install content-growth@akaind
 /plugin install design-build@akaind
 /plugin install digital-twins@akaind
+/plugin install video-publishing@akaind
 /plugin install canadian-finance@akaind
 ```
 
@@ -94,6 +95,16 @@ Industrial and interior design, garment patterns, end-to-end electronic devices,
 `digital-twins` · **3 skills**
 
 Browser-based twins of products, prototypes and buildings, with sourced numbers, test benches and OpenUSD export.
+
+</td>
+</tr>
+<tr>
+<td colspan="3" valign="top">
+
+#### [Video & Publishing](./plugins/video-publishing/README.md)
+`video-publishing` · **5 skills**
+
+Narrated films drawn in code, footage from 3D scenes, retro cel-anime art direction, and approval-gated publishing to YouTube and Google Play.
 
 </td>
 </tr>
@@ -185,6 +196,19 @@ CCPC tax strategy (SR&ED, salary vs dividend, passive income, exit planning) and
 | `product-twin-builder` | A design-review twin from parametric CAD: exploded and section views, CMF, BOM and cost, DFM gates. |
 | `prototype-twin-builder` | A simulation-ready prototype: sourced `twin.json`, OpenUSD physics, and a PASS / MARGINAL / FAIL test bench. |
 | `bim-twin-builder` | A walkable BIM twin of a building: IFC registry, MEP systems, operations simulator, 4D/5D. |
+
+</details>
+
+<details>
+<summary><b>🎬 Video & Publishing</b>: <code>video-publishing</code></summary>
+
+| Skill | What it does |
+|---|---|
+| `coded-video` | A narrated short drawn entirely in code, from script to captioned 16:9 and 9:16 MP4s. |
+| `film-from-3d` | A three.js or WebGL scene turned into an edited film, rendered frame by frame. |
+| `retro-ova-style` | Late-80s cel-anime art direction, for coded animation or prompts. |
+| `youtube-batch-publish` | One approved batch, uploaded private with publish times, then verified. |
+| `play-store-upload` | A Git tag becomes a signed Google Play draft, with no stored Google key. |
 
 </details>
 
