@@ -1,0 +1,49 @@
+# Tag push -> signed bundle -> DRAFT release on Google Play internal testing.
+# Replace every <...>. Pin each action to a full commit SHA before relying on it.
+name: Play internal
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write # lets the job exchange its GitHub identity for a Google one
+concurrency:
+  group: play-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7 # must come before auth
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Decode keystore
+        env:
+          UPLOAD_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE }}
+        run: printf '%s' "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Build signed bundle
+        env:
+          UPLOAD_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew :app:bundleRelease
+      - name: Check the bundle is signed
+        run: jarsigner -verify app/build/outputs/bundle/release/*.aab | grep -q 'jar verified'
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVIDER>
+          service_account: <UPLOADER>@<PROJECT_ID>.iam.gserviceaccount.com
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}
+          packageName: <com.example.app>
+          releaseFiles: app/build/outputs/bundle/release/*.aab
+          tracks: internal
+          status: draft
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
