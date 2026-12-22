@@ -45,3 +45,8 @@ Never: send any external communication (outreach = drafts only, clearly labelled
 Report: pipeline state with sources, CRM changes record-by-record, drafts produced (paths), items needing the owner. Concise.
 
 End of run: update the task rows you claimed and write your run record.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/pipeline-review.md`](references/pipeline-review.md) — stage-by-evidence test, lead scoring, hygiene sweep, weekly report
+- [`references/outreach-drafts.md`](references/outreach-drafts.md) — first-message pattern, follow-up spacing, contact basis

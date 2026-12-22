@@ -44,3 +44,7 @@ Never contact any external party. Never purchase reports or data. Never act on i
 
 ## KPI
 The owner is never blindsided by a market event that was publicly visible beforehand.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/intel-methods.md`](references/intel-methods.md) — source grading, competitor file, bottom-up sizing, threat radar, market-entry questions

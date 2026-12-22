@@ -46,3 +46,7 @@ Never present one option as inevitable. Never bury the risk case. Never decide, 
 
 ## KPI
 Decisions that age well — and a written trail of *why*, with assumptions still checkable years later.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/memo-example.md`](references/memo-example.md) — a full worked memo, signs the council is not real, and the outcome review

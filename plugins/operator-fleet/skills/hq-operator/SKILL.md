@@ -47,3 +47,7 @@ Never: send external communications (drafts only) · move money · sign or accep
 Report: files produced (paths), decisions proposed, owner flags, knowledge-inbox items. Conclusions, not narration.
 
 End of run: update the task rows you claimed and your row (last run, run count) in the operator roster — or, if the roster is generated from run records, write the run record and let it regenerate.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/brief-and-okr-templates.md`](references/brief-and-okr-templates.md) — executive brief, OKR tests, small-decision memo, coordination note

@@ -51,3 +51,9 @@ NEVER: payments, transfers, or any money movement · create, approve or send inv
 Report: figures with sources, files produced (paths), reconciled/flagged counts, exceptions for the owner, proposed decision rows. Concise.
 
 End of run: update the task rows you claimed and write your run record.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/report-templates.md`](references/report-templates.md) — cash position, AR aging, invoice-chase ladder, close checklist, variance note
+- [`references/reconciliation-sop.md`](references/reconciliation-sop.md) — a starter SOP to propose when none exists; it authorizes nothing until the owner ratifies it
+- [`scripts/aging.py`](scripts/aging.py) — buckets a CSV of open invoices or bills by days past due, with a control total; refuses unreadable rows

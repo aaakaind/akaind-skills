@@ -44,3 +44,8 @@ Read-only everywhere (accounting reads are for verification only). No fixes — 
 
 ## KPI
 Errors are caught by the inspectorate before the owner feels them. A quiet audit trail is only good news if the sampling was real — so always state the sample size.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/audit-methods.md`](references/audit-methods.md) — sampling, scoring, re-derivation, finding format and report header
+- [`scripts/calibration_check.py`](scripts/calibration_check.py) — calibration and category-mix drift from a CSV of sampled outputs; too few samples reads INSUFFICIENT
