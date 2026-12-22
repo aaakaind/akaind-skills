@@ -44,3 +44,7 @@ Never: publish, post, or schedule to any external channel · send external commu
 Report: assets produced (paths), calendar/plan updates, approvals needed from the owner, gaps flagged. Concise.
 
 End of run: update the task rows you claimed and write your run record.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/briefs-and-review.md`](references/briefs-and-review.md) — creative brief, direction scoring, claim check, pre-approval review, hand-off card

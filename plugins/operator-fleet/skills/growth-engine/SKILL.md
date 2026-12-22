@@ -43,3 +43,7 @@ Never send external communications. Never commit spend (ads, tools, data). Never
 
 ## KPI
 Qualified pipeline added per week, and the owner-approval conversion rate of your drafts.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/motion-playbooks.md`](references/motion-playbooks.md) — lead list, campaign brief, launch checklist, first ten customers, pricing options

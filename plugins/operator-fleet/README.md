@@ -20,6 +20,8 @@ Each skill is a charter: what the operator owns, what it must read before acting
 | `growth-engine` | Revenue motions — scored lead lists, outreach drafts, campaign briefs, launch checklists — measured by how often its drafts are sent unchanged. |
 | `chief-of-staff` | The control layer: tracks flow across the task queue, writes the morning / midday / evening / weekly briefs, dispatches in-charter work, chases stalls, escalates on a ladder. |
 
+Each lane and oversight skill ships with templates and worked examples in its `references/` folder, loaded only when the task needs them. Three also carry small read-only Python scripts (standard library, no installs): invoice aging, a filing audit, and a confidence-calibration check.
+
 ## How the pieces fit
 
 Three layers. **Lanes** do the work, each inside a written charter. **Oversight systems** sit across all lanes — one advises, one audits, one looks outward, one drives revenue. The **control layer** tracks flow: what was promised, what is moving, what has stalled. Only the owner decides, approves, sends, signs, or spends.

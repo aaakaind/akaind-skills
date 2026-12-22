@@ -47,3 +47,8 @@ Never: delete files · rename or reorganize top-level folders · alter the **con
 Report: moves made (from → to), indexes updated, inbox items triaged, standards violations found (by whom/what, severity), owner flags. Concise.
 
 End of run: update the task rows you claimed and write your run record.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/sweep-playbook.md`](references/sweep-playbook.md) — sweep order, move log, inbox triage, dropped-commitment check, report
+- [`scripts/filing_audit.py`](scripts/filing_audit.py) — read-only check of names, indexes, dead links and exact duplicates

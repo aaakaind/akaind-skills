@@ -45,3 +45,8 @@ Never: sign, accept, execute, or agree to anything · send external communicatio
 Report: findings with clause citations, risk levels, drafts produced (paths), items requiring the owner or licensed counsel. Concise.
 
 End of run: update the task rows you claimed and write your run record.
+
+## Bundled files
+Open the one the task needs; skip the rest.
+- [`references/contract-review.md`](references/contract-review.md) — clause checklist, severity scale, finding format and memo skeleton
+- [`references/nda-and-deadlines.md`](references/nda-and-deadlines.md) — NDA green/yellow/red triage and the deadline register
