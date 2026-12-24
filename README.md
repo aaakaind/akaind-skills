@@ -4,7 +4,7 @@
 
 **Hard-won operating discipline, packaged as [Claude](https://claude.com/claude-code) skills.**
 
-Free, open-source skill packs from **AKA IND Technologies Inc.**, released through [AI² Lab](https://akaind.ca), our R&D and open-source arm.
+Free, open-source skill packs from **AKA IND**, released through [AI² Lab](https://akaind.ca), our R&D and open-source arm.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black?style=flat-square)](./LICENSE)
 ![Packs](https://img.shields.io/badge/packs-7-1f6feb?style=flat-square)
@@ -240,12 +240,12 @@ Any single skill also works on its own: copy its folder into `~/.claude/skills/`
 
 ## 🔏 Provenance
 
-Authored by AKA IND Technologies Inc.; released through AI² Lab. Sanitized for public release: no private infrastructure, credentials, account identifiers or financials remain.
+Authored by AKA IND; released through AI² Lab. Sanitized for public release: no private infrastructure, credentials, account identifiers or financials remain.
 
 ## ⚖️ License
 
 MIT. See [LICENSE](./LICENSE). Use them, fork them, adapt them. Attribution appreciated, not required.
 
 <div align="center">
-<sub>Built by <a href="https://akaind.ca">AKA IND Technologies Inc.</a> · AI² Lab</sub>
+<sub>Built by <a href="https://akaind.ca">AKA IND</a> · AI² Lab</sub>
 </div>
