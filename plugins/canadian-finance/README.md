@@ -24,4 +24,4 @@ Tax rates, thresholds and programs change with every federal and provincial budg
 
 ## License
 
-MIT — see [LICENSE](../../LICENSE). By AKA IND Technologies Inc., released through AI² Lab.
+MIT — see [LICENSE](../../LICENSE). By AKA IND, released through AI² Lab.

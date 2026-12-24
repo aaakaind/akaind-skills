@@ -34,4 +34,4 @@ Skills are model-invoked: Claude activates the right one when your request match
 
 ## License
 
-MIT — see [LICENSE](../../LICENSE). By AKA IND Technologies Inc., released through AI² Lab.
+MIT — see [LICENSE](../../LICENSE). By AKA IND, released through AI² Lab.

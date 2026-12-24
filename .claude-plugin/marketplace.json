@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "akaind",
-  "description": "AKA IND Technologies public skill packs for Claude — vendor-neutral, MIT-licensed, distilled from running a real multi-venture operation. Released through AI² Lab.",
+  "description": "AKA IND public skill packs for Claude — vendor-neutral, MIT-licensed, distilled from running a real multi-venture operation. Released through AI² Lab.",
   "owner": {
-    "name": "AKA IND Technologies Inc.",
+    "name": "AKA IND",
     "url": "https://akaind.ca"
   },
   "metadata": {
@@ -17,7 +17,7 @@
       "description": "Ship real systems and prove they work. An operating standard for agentic work, end-to-end live-service verification, a go-live checklist, autonomy auditing, an unaudited-SOC 2 operating standard, a PMBOK-7 project charter, independent proof-of-done checks, and durable job playbooks for agents.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -52,7 +52,7 @@
       "description": "An AI operator fleet you can run a small company on: eight lane operators (HQ, tech, finance, legal, sales, media, AI engineering, archivist), four oversight systems (decision council, inspectorate, watchtower, growth engine), and a chief-of-staff control layer that tracks flow across a file-based task queue. Drafts-only external boundaries, owner-only hard stops, calibrated confidence and drift checks on every run.",
       "version": "0.2.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -91,7 +91,7 @@
       "description": "Make content that earns attention and ship it responsibly. Scroll-stopping social content with looping-video craft, an end-to-end social program orchestrator with a draft-first publishing gate, and a print-ready nonfiction book writer with fact-checking and style measurement.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -121,7 +121,7 @@
       "description": "Design it, then build it for real. An opinionated industrial designer and full-stack builder, interior design with real clearances and lighting specs, garment pattern drafting and point grading, an end-to-end electronic device build, and reference-accurate scripted Blender modeling.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -151,7 +151,7 @@
       "description": "Browser-based digital twins with sourced numbers and validation gates: a design-review twin for products (part registry, CMF, BOM and cost, DFM), a simulation-ready prototype twin with an FEM test bench and OpenUSD physics export, and a walkable BIM twin of buildings with MEP, operations simulation and 4D/5D.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -179,7 +179,7 @@
       "description": "Canadian corporate tax for owner-managed companies: CCPC tax strategy (SR&ED, CCPC status, salary vs dividend, passive-income grind, provincial credits, exit planning) and T2 corporate return preparation from your books and receipts. Prepared for CPA review - not tax advice.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
@@ -206,7 +206,7 @@
       "description": "Make films out of code and publish them safely. Narrated coded animation with a working render pipeline, frame-exact films from browser 3D scenes, late-80s cel-anime art direction, approval-gated YouTube batch scheduling, and keyless Google Play uploads. Everything stops at private or draft until the owner says yes.",
       "version": "0.1.0",
       "author": {
-        "name": "AKA IND Technologies Inc. (AI² Lab)",
+        "name": "AKA IND (AI² Lab)",
         "url": "https://akaind.ca"
       },
       "homepage": "https://akaind.ca",
